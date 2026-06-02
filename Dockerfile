@@ -1,4 +1,4 @@
-FROM php:8.3-cli-bookworm
+FROM php:8.4-cli-bookworm
 
 # Dependencies
 RUN apt-get update && apt-get install -y \
@@ -23,4 +23,4 @@ RUN composer install
 EXPOSE 8000
 
 # Default command at the time of launching
-CMD ["php", "artisan", "serve"]
+CMD ["sh", "-c", "php artisan migrate --force && php artisan serve --host=0.0.0.0 --port=8000"]

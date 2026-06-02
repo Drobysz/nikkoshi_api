@@ -14,9 +14,10 @@ class ParagraphController extends Controller
     public function store(Article $article, Request $request)
     {
         $data = $request->validate([
-            'title'  => 'required|string',
-            'text'   => 'required|string',
-            'order'  => 'required|integer'
+            'title'    => 'required|string',
+            'text'     => 'required|string',
+            'order'    => 'required|integer',
+            'language' => 'required|string'
         ]);
 
         $paragraph = $article->paragraphs()->create($data);
@@ -30,9 +31,10 @@ class ParagraphController extends Controller
     public function update(Request $request, Paragraph $paragraph)
     {
         $data = $request->validate([
-            'title' => 'sometimes|string',
-            'text'  => 'sometimes|string',
-            'order' => 'sometimes|integer'
+            'title'    => 'sometimes|string',
+            'text'     => 'sometimes|string',
+            'order'    => 'sometimes|integer',
+            'language' => 'sometimes|string'
         ]);
 
         $paragraph->update($data);

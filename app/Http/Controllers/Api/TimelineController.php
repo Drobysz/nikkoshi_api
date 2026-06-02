@@ -14,8 +14,9 @@ class TimelineController extends Controller
     public function store(Article $article, Request $request)
     {
         $data = $request->validate([
-            'year'  => 'required|numeric',
-            'event' => 'required|string',
+            'year'     => 'required|numeric',
+            'event'    => 'required|string',
+            'language' => 'sometimes|string'
         ]);
 
         $timeline = $article->timelines()->create($data);
@@ -30,8 +31,9 @@ class TimelineController extends Controller
     public function update(Request $request, Timeline $timeline )
     {
         $data = $request->validate([
-            'year'  => 'sometimes|numeric',
-            'event' => 'sometimes|string',
+            'year'     => 'sometimes|numeric',
+            'event'    => 'sometimes|string',
+            'language' => 'sometimes|string'
         ]);
 
         $timeline->update($data);
