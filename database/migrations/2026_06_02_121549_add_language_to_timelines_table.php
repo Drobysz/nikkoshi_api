@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('timelines', function (Blueprint $table) {
-            $table->string('language')->default('en')->after('description');
+            $table->string('language')->default('en')->after('event');
         });
     }
 

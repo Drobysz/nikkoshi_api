@@ -35,6 +35,7 @@ class ArticleResource extends JsonResource
                         'title' => $paragraph->title,
                         'text'  => $paragraph->text,
                         'order' => $paragraph->order,
+                        'language' => $paragraph->language,
                     ];
                 });
             }),
@@ -44,6 +45,7 @@ class ArticleResource extends JsonResource
                         'id'    => $timeline->id,
                         'year'  => $timeline->year,
                         'event' => $timeline->event,
+                        'language' => $timeline->language,
                     ];
                 });
             })

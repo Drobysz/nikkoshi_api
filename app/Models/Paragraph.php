@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['title', 'text', 'order'])]
+#[Fillable(['title', 'text', 'order', 'language'])]
 class Paragraph extends Model
 {
     public $timestamps = false;

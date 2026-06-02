@@ -17,7 +17,7 @@ class ParagraphController extends Controller
             'title'    => 'required|string',
             'text'     => 'required|string',
             'order'    => 'required|integer',
-            'language' => 'required|string'
+            'language' => 'required|string|in:en,fr,ja'
         ]);
 
         $paragraph = $article->paragraphs()->create($data);
@@ -34,7 +34,7 @@ class ParagraphController extends Controller
             'title'    => 'sometimes|string',
             'text'     => 'sometimes|string',
             'order'    => 'sometimes|integer',
-            'language' => 'sometimes|string'
+            'language' => 'sometimes|string|in:en,fr,ja'
         ]);
 
         $paragraph->update($data);

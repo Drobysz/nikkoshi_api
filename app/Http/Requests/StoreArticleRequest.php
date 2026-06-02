@@ -34,10 +34,12 @@ class StoreArticleRequest extends FormRequest
             'paragraphs.*.title' => ['required', 'string'],
             'paragraphs.*.text' => ['required', 'string'],
             'paragraphs.*.order' => ['required', 'integer'],
+            'paragraphs.*.language' => ['required', 'string', 'in:en,fr,ja'],
 
             'timelines' => ['sometimes', 'array'],
             'timelines.*.year' => ['required', 'numeric'],
             'timelines.*.event' => ['required', 'string'],
+            'timelines.*.language' => ['required', 'string', 'in:en,fr,ja'],
 
         ];
     }

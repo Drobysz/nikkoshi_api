@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['year', 'event'])]
+#[Fillable(['year', 'event', 'language'])]
 class Timeline extends Model
 {
     public $timestamps = false;

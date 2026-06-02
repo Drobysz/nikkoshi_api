@@ -610,9 +610,14 @@ components:
         name:
           type: string
 
+    LanguageCode:
+      type: string
+      enum: [en, fr, ja]
+      example: en
+
     Paragraph:
       type: object
-      required: [id, title, text, order]
+      required: [id, title, text, order, language]
       properties:
         id:
           type: integer
@@ -622,10 +627,12 @@ components:
           type: string
         order:
           type: integer
+        language:
+          $ref: '#/components/schemas/LanguageCode'
 
     Timeline:
       type: object
-      required: [id, year, event]
+      required: [id, year, event, language]
       properties:
         id:
           type: integer
@@ -633,6 +640,8 @@ components:
           type: number
         event:
           type: string
+        language:
+          $ref: '#/components/schemas/LanguageCode'
 
     Article:
       type: object
@@ -718,12 +727,12 @@ components:
           format: binary
         paragraphs:
           type: array
-          description: Use bracket syntax in multipart forms, e.g. `paragraphs[0][title]`.
+          description: Use bracket syntax in multipart forms, e.g. `paragraphs[0][title]` and `paragraphs[0][language]`.
           items:
             $ref: '#/components/schemas/ParagraphInput'
         timelines:
           type: array
-          description: Use bracket syntax in multipart forms, e.g. `timelines[0][year]`.
+          description: Use bracket syntax in multipart forms, e.g. `timelines[0][year]` and `timelines[0][language]`.
           items:
             $ref: '#/components/schemas/TimelineInput'
 
@@ -746,14 +755,19 @@ components:
 
     ParagraphInput:
       type: object
-      required: [title, text, order]
+      required: [title, text, order, language]
       properties:
         title:
           type: string
+          example: History
         text:
           type: string
+          example: This sacred site has welcomed visitors for centuries.
         order:
           type: integer
+          example: 1
+        language:
+          $ref: '#/components/schemas/LanguageCode'
 
     ParagraphRequest:
       allOf:
@@ -768,6 +782,8 @@ components:
           type: string
         order:
           type: integer
+        language:
+          $ref: '#/components/schemas/LanguageCode'
 
     ParagraphCreatedResponse:
       type: object
@@ -781,12 +797,16 @@ components:
 
     TimelineInput:
       type: object
-      required: [year, event]
+      required: [year, event, language]
       properties:
         year:
           type: number
+          example: 1397
         event:
           type: string
+          example: The villa was built.
+        language:
+          $ref: '#/components/schemas/LanguageCode'
 
     TimelineRequest:
       allOf:
@@ -799,6 +819,8 @@ components:
           type: number
         event:
           type: string
+        language:
+          $ref: '#/components/schemas/LanguageCode'
 
     TimelineCreatedResponse:
       type: object

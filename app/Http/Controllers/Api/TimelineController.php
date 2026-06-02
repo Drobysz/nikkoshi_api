@@ -16,7 +16,7 @@ class TimelineController extends Controller
         $data = $request->validate([
             'year'     => 'required|numeric',
             'event'    => 'required|string',
-            'language' => 'sometimes|string'
+            'language' => 'required|string|in:en,fr,ja'
         ]);
 
         $timeline = $article->timelines()->create($data);
@@ -33,7 +33,7 @@ class TimelineController extends Controller
         $data = $request->validate([
             'year'     => 'sometimes|numeric',
             'event'    => 'sometimes|string',
-            'language' => 'sometimes|string'
+            'language' => 'sometimes|string|in:en,fr,ja'
         ]);
 
         $timeline->update($data);
